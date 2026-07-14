@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrackExpress — Courier Tracking &amp; Delivery Management</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= TOAST CONTAINER ================= -->
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+<!-- ================= LANDING (public) ================= -->
+<div id="view-landing" class="view">
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="#" data-nav="landing">
+        <span class="brand__mark">TX</span>
+        <span class="brand__name">Track<em>Express</em></span>
+      </a>
+      <nav class="site-nav">
+        <a href="#track" class="site-nav__link">Track a shipment</a>
+        <a href="#features" class="site-nav__link">Features</a>
+        <button class="btn btn--ghost" id="btnOpenLogin">Log in</button>
+        <button class="btn btn--primary" id="btnOpenRegister">Get started</button>
+      </nav>
+      <button class="hamburger" id="btnHamburger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO: the waybill -->
+  <section class="hero" id="track">
+    <div class="wrap hero__row">
+      <div class="hero__copy">
+        <span class="eyebrow">Manifest №&nbsp;TX‑2026</span>
+        <h1 class="hero__title">Every parcel,<br>traced door&nbsp;to&nbsp;door.</h1>
+        <p class="hero__sub">TrackExpress is the operations desk for courier teams — book shipments, dispatch riders, and hand customers a live map of every delivery, updated the second a status changes.</p>
+        <form class="hero__track" id="heroTrackForm">
+          <input type="text" id="heroTrackInput" placeholder="Enter tracking ID e.g. TRX-AB12CD" autocomplete="off" />
+          <button type="submit" class="btn btn--primary">Track</button>
+        </form>
+        <div class="hero__cta-row">
+          <button class="btn btn--dark" id="btnHeroRegister">Create a free account</button>
+          <span class="hero__hint">Admin demo: use the seeded admin account in your .env</span>
+        </div>
+      </div>
+
+      <div class="hero__waybill" aria-hidden="true">
+        <div class="waybill">
+          <div class="waybill__top">
+            <span class="waybill__label">Shipping Label</span>
+            <span class="waybill__barcode">▌▍▎▌▍▎▎▌▍▎▌▎▍▌▎▍▌▍▎▌</span>
+          </div>
+          <div class="waybill__id">TRX‑7Q29XM</div>
+          <div class="waybill__route">
+            <svg viewBox="0 0 320 40" class="route-svg">
+              <line x1="10" y1="20" x2="310" y2="20" class="route-dashed" />
+              <circle cx="10" cy="20" r="6" class="route-hub route-hub--origin"/>
+              <circle cx="160" cy="20" r="6" class="route-hub"/>
+              <circle cx="310" cy="20" r="6" class="route-hub route-hub--dest"/>
+              <g class="route-truck">
+                <text x="0" y="7" font-size="16">🚚</text>
+              </g>
+            </svg>
+            <div class="route-cities">
+              <span>Origin Hub</span>
+              <span>Transit Hub</span>
+              <span>Destination</span>
+            </div>
+          </div>
+          <div class="waybill__status">
+            <span class="stamp stamp--transit">In&nbsp;Transit</span>
+          </div>
+          <div class="waybill__grid">
+            <div><b>From</b><br>Warehouse 4, Meerut</div>
+            <div><b>To</b><br>Sector 21, Noida</div>
+            <div><b>Weight</b><br>2.4 kg</div>
+            <div><b>Priority</b><br>Express</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK RESULT (rendered dynamically) -->
+  <section class="wrap" id="trackResultSection" style="display:none;"></section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <span class="eyebrow eyebrow--center">What's in the manifest</span>
+      <h2 class="section-title">One desk, three crews, zero guesswork.</h2>
+      <div class="features__grid">
+        <div class="feature-card">
+          <div class="feature-card__icon">📋</div>
+          <h3>Manage shipments</h3>
+          <p>Book, edit, and monitor every shipment from a single dispatcher console — sender, receiver, weight, priority and COD, all in one waybill.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">🧭</div>
+          <h3>Assign delivery personnel</h3>
+          <p>Match shipments to available riders in a couple of clicks, and watch assignments land on their device instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">📡</div>
+          <h3>Real-time tracking</h3>
+          <p>Customers watch their parcel move through a live status timeline — no refreshing, no phone calls to dispatch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles">
+    <div class="wrap roles__grid">
+      <div class="role-card">
+        <span class="role-card__tag">Admin</span>
+        <p>Full control of the fleet: shipments, riders, assignments and live stats.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-card__tag">Delivery crew</span>
+        <p>A focused queue of assigned drops with one-tap status updates.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-card__tag">Customer</span>
+        <p>Book a pickup and follow the parcel's exact route to the door.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <span>© 2026 TrackExpress. Built for courier teams who hate guesswork.</span>
+      <span class="site-footer__meta">MongoDB · Express · JWT · Socket.io</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= AUTH MODAL ================= -->
+<div id="authModal" class="modal-backdrop" style="display:none;">
+  <div class="modal">
+    <button class="modal__close" id="btnCloseAuth">✕</button>
+    <div class="modal__tabs">
+      <button class="modal__tab is-active" data-tab="login">Log in</button>
+      <button class="modal__tab" data-tab="register">Create account</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Email
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required placeholder="••••••••" />
+      </label>
+      <p class="form-error" id="loginError"></p>
+      <button class="btn btn--primary btn--block" type="submit">Log in</button>
+    </form>
+
+    <form id="registerForm" class="auth-form" style="display:none;">
+      <label>Full name
+        <input type="text" name="name" required placeholder="Jordan Rivera" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" placeholder="+91 98765 43210" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required minlength="6" placeholder="At least 6 characters" />
+      </label>
+      <label>I am a…
+        <select name="role">
+          <option value="customer">Customer — I want to send parcels</option>
+          <option value="delivery">Delivery rider — I want to deliver parcels</option>
+        </select>
+      </label>
+      <p class="form-error" id="registerError"></p>
+      <button class="btn btn--primary btn--block" type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APP (authenticated) ================= -->
+<div id="view-app" class="view" style="display:none;">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--sidebar" href="#" data-nav="landing">
+        <span class="brand__mark">TX</span>
+        <span class="brand__name">Track<em>Express</em></span>
+      </a>
+      <nav class="sidebar__nav" id="sidebarNav"></nav>
+      <div class="sidebar__user" id="sidebarUser"></div>
+      <button class="btn btn--ghost btn--block" id="btnLogout">Log out</button>
+    </aside>
+
+    <main class="app-main">
+      <div class="app-topbar">
+        <button class="hamburger" id="btnSidebarToggle" aria-label="Toggle menu">☰</button>
+        <h1 id="pageTitle">Overview</h1>
+        <div class="app-topbar__spacer"></div>
+      </div>
+      <div class="app-content" id="appContent"><!-- dynamic panel renders here --></div>
+    </main>
+  </div>
+</div>
+
+<!-- ================= GENERIC MODAL (shipment forms, assign, etc) ================= -->
+<div id="genericModal" class="modal-backdrop" style="display:none;">
+  <div class="modal modal--wide">
+    <button class="modal__close" id="btnCloseGeneric">✕</button>
+    <div id="genericModalBody"></div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
